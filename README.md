@@ -71,3 +71,31 @@ For each repo that should sync its skills as the App:
 5. Run the workflow once with `gh workflow run sync-skills.yml` and check that it opens a pull request authored by the App, or reports that the skills are up to date.
 
 The secrets live in an environment limited to the default branch, not in repository secrets, so a workflow run on any other branch cannot read the App's key.
+
+## Closing complete specs
+
+`close-complete-specs.yml` closes every open issue labelled `spec` once all of its tickets, attached as sub-issues, are closed. It closes the spec as completed, or as not planned when every ticket was dropped. A spec that was reopened stays open until another of its tickets closes.
+
+To use it, add `.github/workflows/close-complete-specs.yml` to the consuming repo:
+
+```yaml
+name: Close complete specs
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  close:
+    uses: rameezk/skills/.github/workflows/close-complete-specs.yml@main
+```
+
+To run it right away:
+
+```bash
+gh workflow run close-complete-specs.yml
+```
